@@ -1,0 +1,36 @@
+# save as github_traffic.py
+import requests
+
+TOKEN = "ghp_YOUR_TOKEN_HERE"
+OWNER = "your-username-or-org"
+REPO  = "your-repo-name"
+
+HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "Authorization": f"Bearer {TOKEN}",
+    "X-GitHub-Api-Version": "2022-11-28"
+}
+
+def get_views():
+    url = f"https://api.github.com/repos/{OWNER}/{REPO}/traffic/views"
+    r = requests.get(url, headers=HEADERS)
+    r.raise_for_status()
+    data = r.json()
+    print("Total views:", data.get("count"))
+    print("Unique visitors:", data.get("uniques"))
+    for d in data.get("views", []):
+        print(d["timestamp"], "views:", d["count"], "uniques:", d["uniques"])
+
+def get_clones():
+    url = f"https://api.github.com/repos/{OWNER}/{REPO}/traffic/clones"
+    r = requests.get(url, headers=HEADERS)
+    r.raise_for_status()
+    data = r.json()
+    print("Total clones:", data.get("count"))
+    print("Unique cloners:", data.get("uniques"))
+    for d in data.get("clones", []):
+        print(d["timestamp"], "clones:", d["count"], "uniques:", d["uniques"])
+
+if __name__ == "__main__":
+    get_views()
+    get_clones()
